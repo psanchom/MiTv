@@ -518,6 +518,9 @@ html.mob,html.mob body{overflow:clip !important}
 #sec.kids #kBar .tbar{margin-bottom:0}
 #sec.kids{grid-template-rows:80px auto 1fr}
 #sec.kids #items,#sec.kids .rightCol{grid-row:3}
+.tbWrap{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:-18px;z-index:6;padding:10px 12px;margin:-4px 0 4px;border-radius:16px;background:linear-gradient(rgba(8,12,24,.94),rgba(8,12,24,.86));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tbWrap .tbar{margin:0;width:auto;justify-content:center}
+#items.gridMode .tbWrap .tbar{padding:10px 22px;font-size:21px}
 html.mob .cBtn{padding:18px 26px}
 /* tablet con pantalla poco ancha (4:3): columnas más estrechas */
 html.mob.nar #sec{grid-template-columns:300px 1fr 500px}
@@ -1757,7 +1760,7 @@ function lastItem(){
  if(bu){var P=prog[bu];return P.s?serByKey[P.s]:byUrl[bu]}
  return null;
 }
-function toolbarHtml(real,recL,term){try{kidsHdr()}catch(e){}var th0=toolbarHtml0(real,recL,term);return term?th0:undoBtn()+th0}
+function toolbarHtml(real,recL,term){try{kidsHdr()}catch(e){}var th0=toolbarHtml0(real,recL,term);if(term)return th0;var tb0=undoBtn()+th0;return (tb0&&area!=='kids')?'<div class="tbWrap">'+tb0+'</div>':tb0}
 function toolbarHtml0(real,recL,term){
  if(term)return'';
  if(area==='kids')return '';
@@ -3841,7 +3844,8 @@ function scope(){
 }
 function vis(sc){var a=sc.querySelectorAll('.f'),o=[];for(var i=0;i<a.length;i++)if(a[i].offsetParent!==null)o.push(a[i]);return o}
 var menuMode=false;
-function focus(e){menuMode=!!(e&&document.body.className==='sec'&&e.closest&&e.closest('#cats,.secHead'));var o=document.querySelectorAll('.f.on');for(var i=0;i<o.length;i++)o[i].classList.remove('on');if(!e)return;e.setAttribute('tabindex','0');e.classList.add('on');try{e.focus({preventScroll:true})}catch(x){e.focus()}if(e.classList.contains('tkI')){tkCenter(e);tkInfoSet(tkObj[+e.getAttribute('data-ti')])}else{tkInfoSet(cardInfo(e));if(e.scrollIntoViewIfNeeded)e.scrollIntoViewIfNeeded(false)}bgSel(e);if(e.hasAttribute&&e.hasAttribute('data-gc'))gdChan(+e.getAttribute('data-gc'))}
+function tbAdj(e){try{var tb=document.querySelector('#items .tbWrap');if(!tb||!e||tb.contains(e)||!$('items').contains(e))return;var er=e.getBoundingClientRect(),tr=tb.getBoundingClientRect();if(er.top<tr.bottom+4&&er.bottom>tr.top){$('items').scrollTop-=(tr.bottom-er.top+10)/scale}}catch(x){}}
+function focus(e){menuMode=!!(e&&document.body.className==='sec'&&e.closest&&e.closest('#cats,.secHead'));var o=document.querySelectorAll('.f.on');for(var i=0;i<o.length;i++)o[i].classList.remove('on');if(!e)return;e.setAttribute('tabindex','0');e.classList.add('on');try{e.focus({preventScroll:true})}catch(x){e.focus()}if(e.classList.contains('tkI')){tkCenter(e);tkInfoSet(tkObj[+e.getAttribute('data-ti')])}else{tkInfoSet(cardInfo(e));if(e.scrollIntoViewIfNeeded)e.scrollIntoViewIfNeeded(false);tbAdj(e)}bgSel(e);if(e.hasAttribute&&e.hasAttribute('data-gc'))gdChan(+e.getAttribute('data-gc'))}
 /* v2.6: nunca dejar que la página se desplace en horizontal (al enfocar un botón de la barra se desplazaba todo) */
 function noHScroll(){try{if(window.scrollX||window.scrollY)window.scrollTo(0,0)}catch(x){}var d=document.documentElement,b=document.body,e=$('sec');if(d.scrollLeft)d.scrollLeft=0;if(b.scrollLeft)b.scrollLeft=0;if(e&&e.scrollLeft)e.scrollLeft=0;var a=$('app');if(a&&a.scrollLeft)a.scrollLeft=0}
 try{if(window.visualViewport)window.visualViewport.addEventListener('scroll',function(){noHScroll()})}catch(x){}
