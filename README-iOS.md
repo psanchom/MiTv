@@ -4,6 +4,7 @@
 - «Completar saga» también está en **Favoritos** (adultos). Si no abres carpeta, pulsa el botón y toca la saga o el título: se elige **sin abrirla**. Funciona aunque solo haya un título: «🔎 Buscar otro título…» busca y añade (y lo enlaza a la saga). Lo que añadas entra en la carpeta de esa saga, no fuera.
 - **Fin de película:** ya no se queda en «Reproducción finalizada». Vuelve al menú, y si la película tiene saga ofrece «▶ Ver siguiente» con cuenta atrás de 10 s; si no eliges nada, vuelve al menú.
 - **Infantil:** «Menú Infantil», «Ordenar» y «Padres» están en la cabecera, junto a Sincronizar, Perfil e Inicio, siempre visibles. Los botones de padres («📁 Carpetas», «Orden», «🎞 Completar saga», renombrar, portada…) van en una segunda fila fija justo debajo, sin desplazarse con la lista.
+- **Barras siempre visibles:** en Favoritos, Películas, Series, TV y MiTv, los botones de ordenar, carpetas, completar saga, deshacer, quitar de favoritos, etc. forman una barra fija en lo alto de la lista que no se va al desplazarte.
 
 ### Novedades que ya traía la 2.6
 - **↩ Deshacer:** al borrar un grupo de MiTv, quitar un título de un grupo, vaciar favoritos o «Seguir viendo», o sacar/deshacer una carpeta, aparece arriba el botón «↩ Deshacer: …» (un nivel, durante 5 minutos).
@@ -136,3 +137,8 @@ con un User-Agent de navegador.
 Significa que iOS bloquea una dirección `http://`. El workflow ahora fuerza la excepción de ATS en `Info.plist`
 (antes de compilar y otra vez sobre el paquete final) y la imprime en el registro del build
 (pasos «Permitir http» y «Empaquetar .ipa»). Si algún día vuelve a salir, abre el build y busca `NSAppTransportSecurity`.
+
+
+### Ajuste TV (mando) y rendimiento
+- Infantil: con el mando, flecha arriba desde los títulos llega a los botones (Menú Infantil / Ordenar / Padres, Sincronizar…) y a la barra de carpetas; flecha abajo vuelve.
+- Las sagas se calculan en segundo plano a trozos, para que la app no se quede colgada en catálogos grandes.
